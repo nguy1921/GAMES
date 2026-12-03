@@ -16,4 +16,8 @@ grow_vertical = 2
 [node name="card_manager" type="Node2D" parent="." unique_id=935057464]
 script = ExtResource("1_5o5oo")
 
-[node name="card" parent="card_manager" unique_id=1730060616 instance=ExtResource("2_n6eec")]
+[node name="card1" parent="card_manager" unique_id=1730060616 instance=ExtResource("2_n6eec")]
+position = Vector2(-138, -1)
+
+[node name="card2" parent="card_manager" unique_id=951192332 instance=ExtResource("2_n6eec")]
+position = Vector2(132, 1)
