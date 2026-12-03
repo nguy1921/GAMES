@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://scw4by0qbi8"]
+
+[ext_resource type="Script" uid="uid://c4fl6njdhhht7" path="res://scenes/battle/card_slot.gd" id="1_3pe8p"]
+[ext_resource type="Texture2D" uid="uid://byhnln8fus0ev" path="res://assets/ui/card_slot.png" id="1_akvqn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oor8l"]
+size = Vector2(154, 230)
+
+[node name="card_slot" type="Node2D" unique_id=499695201]
+script = ExtResource("1_3pe8p")
+
+[node name="card_slot_view" type="Sprite2D" parent="." unique_id=1912485555]
+scale = Vector2(0.165, 0.165)
+texture = ExtResource("1_akvqn")
+
+[node name="card_slot_area" type="Area2D" parent="." unique_id=832022828]
+collision_layer = 2
+collision_mask = 2
+
+[node name="card_slot_collision_box" type="CollisionShape2D" parent="card_slot_area" unique_id=275791123]
+shape = SubResource("RectangleShape2D_oor8l")

@@ -4,19 +4,19 @@
 [ext_resource type="Texture2D" uid="uid://dukta8p5b4ov3" path="res://assets/ui/card_frame.png" id="1_yjrja"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oor8l"]
-size = Vector2(198, 298)
+size = Vector2(154, 230)
 
 [node name="card" type="Node2D" unique_id=1730060616]
 script = ExtResource("1_0qqw3")
 
 [node name="card_frame" type="Sprite2D" parent="." unique_id=842699626]
-scale = Vector2(0.19492188, 0.1936198)
+scale = Vector2(0.151, 0.15)
 texture = ExtResource("1_yjrja")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=532246347]
+[node name="card_area" type="Area2D" parent="." unique_id=532246347]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1224700446]
+[node name="card_collision_box" type="CollisionShape2D" parent="card_area" unique_id=1224700446]
 shape = SubResource("RectangleShape2D_oor8l")
 
-[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
-[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
+[connection signal="mouse_entered" from="card_area" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="card_area" to="." method="_on_area_2d_mouse_exited"]
