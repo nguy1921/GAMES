@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cs83r23t115xr"]
+
+[ext_resource type="Texture2D" uid="uid://dukta8p5b4ov3" path="res://assets/ui/card_frame.png" id="1_yjrja"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oor8l"]
+size = Vector2(198, 298)
+
+[node name="card" type="Node2D" unique_id=1730060616]
+
+[node name="card_frame" type="Sprite2D" parent="." unique_id=842699626]
+scale = Vector2(0.19492188, 0.1936198)
+texture = ExtResource("1_yjrja")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=532246347]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1224700446]
+shape = SubResource("RectangleShape2D_oor8l")
