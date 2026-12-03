@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://8cvpt7j471wo"]
 
-[ext_resource type="Script" uid="uid://0sueoiob584v" path="res://scenes/main_menu/card_manager.gd" id="1_5o5oo"]
-[ext_resource type="PackedScene" uid="uid://cs83r23t115xr" path="res://scenes/main_menu/card.tscn" id="2_n6eec"]
+[ext_resource type="Script" uid="uid://0sueoiob584v" path="res://scenes/cards/card_manager.gd" id="1_5o5oo"]
+[ext_resource type="PackedScene" uid="uid://cs83r23t115xr" path="res://scenes/cards/card.tscn" id="2_n6eec"]
 
 [node name="main" type="Control" unique_id=1787265623]
 layout_mode = 3

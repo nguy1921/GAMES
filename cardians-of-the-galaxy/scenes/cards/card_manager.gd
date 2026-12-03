@@ -1,16 +1,24 @@
 extends Node2D
 
+const COLLISION_MASK_CARD = 1
+
 var card_being_dragged
+var screen_size
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	screen_size = get_viewport_rect().size
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if card_being_dragged:
 		var mouse_position = get_global_mouse_position()
-		card_being_dragged.global_position = mouse_position
+		card_being_dragged.global_position = Vector2(clamp(mouse_position.x, 0, screen_size.x), 
+			clamp(mouse_position.y, 0, screen_size.y))
 
 func _input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
+		if event.is_pressed:
 			var card = raycast_check_for_card()
 			if card:
 				card_being_dragged = card
@@ -22,13 +30,11 @@ func raycast_check_for_card():
 	var parameters = PhysicsPointQueryParameters2D.new()
 	parameters.position = get_global_mouse_position()
 	parameters.collide_with_areas = true
-	parameters.collision_mask = 1
+	parameters.collision_mask = COLLISION_MASK_CARD # what layer to check for collisions
 	# returns the card location
 	var result = space_state.intersect_point(parameters)
 	if result.size() > 0:
 		return(result[0].collider.get_parent())
 	return null
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+	
+	
