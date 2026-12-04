@@ -3,9 +3,11 @@ extends Node2D
 signal hovered
 signal hovered_off
 
+var hand_position: Vector2
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# All cards must be a child of card_manager or this will error
+	# all cards must be a child of card_manager or signals will error
 	get_parent().connect_card_signals(self)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

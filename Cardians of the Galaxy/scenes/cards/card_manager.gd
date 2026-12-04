@@ -6,10 +6,12 @@ const COLLISION_MASK_CARD_SLOT = 2
 var card_being_dragged
 var screen_size
 var is_hovering_on_card
+var player_hand_reference
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
+	player_hand_reference = $"../player_hand"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -42,9 +44,13 @@ func end_drag():
 	if card_slot_found and not card_slot_found.card_in_slot:
 		print("Card slot found")
 		#card dropped in empty card slot
+		player_hand_reference.remove_card_from_hand(card_being_dragged)
 		card_being_dragged.position = card_slot_found.position
 		card_being_dragged.get_node("card_area/card_collision_box").disabled = true
 		card_slot_found.card_in_slot = true
+	else:
+		# put the dragging card back in the hand if not inserted into a slot
+		player_hand_reference.add_card_to_hand(card_being_dragged)
 		
 	card_being_dragged = null
 
@@ -98,7 +104,7 @@ func on_hovered_off_card(card):
 	
 func highlight_card(card, hovered):
 	if hovered:
-		card.scale = Vector2(1.05, 1.02)
+		card.scale = Vector2(1.08, 1.05)
 		card.z_index = 2 # render in a higher layer
 	else:
 		card.scale = Vector2(1, 1)
