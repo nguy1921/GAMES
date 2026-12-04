@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cvkchrnix63fi"]
+
+[ext_resource type="Script" uid="uid://crtlrlp3hexrj" path="res://scripts/input_manager.gd" id="1_exjmy"]
+
+[node name="InputManager" type="Node2D" unique_id=1493644416]
+script = ExtResource("1_exjmy")

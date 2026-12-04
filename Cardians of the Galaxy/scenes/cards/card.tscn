@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://cs83r23t115xr"]
 
-[ext_resource type="Script" uid="uid://3e3cxns3wjna" path="res://scenes/cards/card.gd" id="1_0qqw3"]
+[ext_resource type="Script" uid="uid://3e3cxns3wjna" path="res://scripts/card.gd" id="1_0qqw3"]
 [ext_resource type="Texture2D" uid="uid://dukta8p5b4ov3" path="res://assets/ui/card_frame.png" id="1_yjrja"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oor8l"]
 size = Vector2(154, 230)
 
 [node name="card" type="Node2D" unique_id=1730060616]
+position = Vector2(140, 900)
 script = ExtResource("1_0qqw3")
 
 [node name="card_frame" type="Sprite2D" parent="." unique_id=842699626]

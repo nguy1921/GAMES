@@ -2,6 +2,7 @@ extends Node2D
 
 const COLLISION_MASK_CARD = 1
 const COLLISION_MASK_CARD_SLOT = 2
+const DEFAULT_CARD_DRAW_SPEED = 0.1
 
 var card_being_dragged
 var screen_size
@@ -12,6 +13,7 @@ var player_hand_reference
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	player_hand_reference = $"../player_hand"
+	$"../input_manager".connect("left_mouse_btn_released", on_left_click_released)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -19,17 +21,6 @@ func _process(delta: float) -> void:
 		var mouse_position = get_global_mouse_position()
 		card_being_dragged.global_position = Vector2(clamp(mouse_position.x, 0, screen_size.x), 
 			clamp(mouse_position.y, 0, screen_size.y))
-
-func _input(event):
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			var card = raycast_check_for_card()
-			if card:
-				start_drag(card)
-		else:
-			# only if a card is currently being dragged when releasing left click, call end_drag()
-			if card_being_dragged:
-				end_drag()
 
 # stop the highlight when hovering effect
 func start_drag(card):
@@ -50,7 +41,7 @@ func end_drag():
 		card_slot_found.card_in_slot = true
 	else:
 		# put the dragging card back in the hand if not inserted into a slot
-		player_hand_reference.add_card_to_hand(card_being_dragged)
+		player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_DRAW_SPEED)
 		
 	card_being_dragged = null
 
@@ -83,6 +74,10 @@ func raycast_check_for_card():
 func connect_card_signals(card):
 	card.connect("hovered", on_hovered_over_card)
 	card.connect("hovered_off", on_hovered_off_card)
+	
+func on_left_click_released():
+	if card_being_dragged:
+		end_drag()
 	
 func on_hovered_over_card(card):
 	if !is_hovering_on_card:

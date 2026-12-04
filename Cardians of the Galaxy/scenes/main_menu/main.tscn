@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://8cvpt7j471wo"]
 
-[ext_resource type="Script" uid="uid://0sueoiob584v" path="res://scenes/cards/card_manager.gd" id="1_5o5oo"]
-[ext_resource type="Script" uid="uid://c5ytjyo4mvw4m" path="res://scenes/main_menu/player_hand.gd" id="3_af3ms"]
+[ext_resource type="Script" uid="uid://0sueoiob584v" path="res://scripts/card_manager.gd" id="1_5o5oo"]
+[ext_resource type="Script" uid="uid://c5ytjyo4mvw4m" path="res://scripts/player_hand.gd" id="3_af3ms"]
 [ext_resource type="PackedScene" uid="uid://scw4by0qbi8" path="res://scenes/battle/card_slot.tscn" id="3_n6eec"]
+[ext_resource type="Script" uid="uid://svtjjrutke8m" path="res://scripts/deck.gd" id="4_u4kfk"]
+[ext_resource type="Texture2D" uid="uid://dqajakuaif3om" path="res://assets/ui/deck_ornate.png" id="5_usqul"]
+[ext_resource type="PackedScene" uid="uid://cvkchrnix63fi" path="res://scenes/battle/input_manager.tscn" id="6_usqul"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_af3ms"]
+size = Vector2(174, 261)
 
 [node name="main" type="Control" unique_id=1787265623]
 layout_mode = 3
@@ -29,3 +35,33 @@ position = Vector2(420, 600)
 
 [node name="player_hand" type="Node2D" parent="." unique_id=714317063]
 script = ExtResource("3_af3ms")
+
+[node name="deck" type="Node2D" parent="." unique_id=534085731]
+position = Vector2(140, 900)
+script = ExtResource("4_u4kfk")
+
+[node name="Sprite2D" type="Sprite2D" parent="deck" unique_id=300713635]
+z_index = -2
+position = Vector2(3.637979e-12, 1.5258796e-05)
+scale = Vector2(0.17, 0.17)
+texture = ExtResource("5_usqul")
+
+[node name="Area2D" type="Area2D" parent="deck" unique_id=1089644070]
+position = Vector2(378, 133)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="deck/Area2D" unique_id=1085380625]
+position = Vector2(-378, -133)
+shape = SubResource("RectangleShape2D_af3ms")
+
+[node name="card_counter" type="RichTextLabel" parent="deck" unique_id=507632523]
+modulate = Color(0.15859392, 0.5796945, 0.6924415, 1)
+z_index = -2
+offset_left = -7.0
+offset_top = -15.0
+offset_right = 29.0
+offset_bottom = 16.0
+text = "0"
+
+[node name="input_manager" parent="." unique_id=1493644416 instance=ExtResource("6_usqul")]
