@@ -1,9 +1,8 @@
 extends Node2D
 
-const CARD_WIDTH = 180 		# adjust this to change the gap cards for player hand
-const HAND_Y_POSITION = 900 # adjust to change where the player hand sits vertically 
-const DEAL_TIME = 0.2		# speed of the dealing animation
-const DEFAULT_CARD_DRAW_SPEED = 0.1
+const CARD_WIDTH = 180 					# adjust this to change the gap cards for player hand
+const HAND_Y_POSITION = 900 			# adjust to change where the player hand sits vertically 
+const DEFAULT_CARD_DRAW_SPEED = 0.1		# speed of the dealing animation
 
 var player_hand = []
 var center_screen_x 
@@ -13,7 +12,7 @@ var card_tweens = {}
 func _ready() -> void:
 	center_screen_x = get_viewport_rect().size.x / 2
 	
-func add_card_to_hand(card, draw_speed):
+func add_card_to_hand(card, draw_speed = DEFAULT_CARD_DRAW_SPEED):
 	if card not in player_hand:
 		player_hand.insert(0, card)
 		update_hand_positions(draw_speed)
@@ -33,7 +32,6 @@ func  update_hand_positions(draw_speed):
 		card.hand_position = new_position
 		animate_card_to_position(card, new_position, draw_speed)
 		
-
 
 func calculate_card_position(index):
 	var total_width = (player_hand.size() - 1) * CARD_WIDTH

@@ -42,7 +42,7 @@ script = ExtResource("4_u4kfk")
 
 [node name="Sprite2D" type="Sprite2D" parent="deck" unique_id=300713635]
 z_index = -2
-position = Vector2(3.637979e-12, 1.5258796e-05)
+position = Vector2(-0.5200076, 0.28000063)
 scale = Vector2(0.17, 0.17)
 texture = ExtResource("5_usqul")
 

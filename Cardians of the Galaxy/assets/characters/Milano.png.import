@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cc2ys5jpodmts"
-path="res://.godot/imported/deck.png-5d624fde32c65ca365a47c895a4c04a3.ctex"
+uid="uid://lyutqwuo85wa"
+path="res://.godot/imported/Milano.png-013a93235aa95ff605326110c562d9ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/deck.png"
-dest_files=["res://.godot/imported/deck.png-5d624fde32c65ca365a47c895a4c04a3.ctex"]
+source_file="res://assets/characters/Milano.png"
+dest_files=["res://.godot/imported/Milano.png-013a93235aa95ff605326110c562d9ec.ctex"]
 
 [params]
 
