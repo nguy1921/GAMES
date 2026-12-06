@@ -11,7 +11,7 @@ var deck_reference
 
 func _ready() -> void:
 	card_manager_reference = $"../card_manager"
-	deck_reference = $"../deck"
+	deck_reference = $"../player_deck"
 
 func _input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:

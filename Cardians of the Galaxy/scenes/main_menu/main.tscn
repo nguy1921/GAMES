@@ -6,9 +6,10 @@
 [ext_resource type="Script" uid="uid://svtjjrutke8m" path="res://scripts/deck.gd" id="4_u4kfk"]
 [ext_resource type="Texture2D" uid="uid://dqajakuaif3om" path="res://assets/ui/deck_ornate.png" id="5_usqul"]
 [ext_resource type="PackedScene" uid="uid://cvkchrnix63fi" path="res://scenes/battle/input_manager.tscn" id="6_usqul"]
+[ext_resource type="Texture2D" uid="uid://b4nty1ij5hua4" path="res://assets/backgrounds/battle_background.png" id="7_tl3jm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af3ms"]
-size = Vector2(174, 261)
+size = Vector2(151, 228)
 
 [node name="main" type="Control" unique_id=1787265623]
 layout_mode = 3
@@ -27,35 +28,75 @@ grow_vertical = 2
 [node name="card_manager" type="Node2D" parent="." unique_id=935057464]
 script = ExtResource("1_5o5oo")
 
-[node name="card_slot" parent="." unique_id=499695201 instance=ExtResource("3_n6eec")]
-position = Vector2(220, 600)
+[node name="card_slots" type="Node2D" parent="." unique_id=1018629844]
 
-[node name="card_slot2" parent="." unique_id=1103949474 instance=ExtResource("3_n6eec")]
-position = Vector2(420, 600)
+[node name="player_card_slots" type="Node2D" parent="card_slots" unique_id=151397248]
+
+[node name="card_slot" parent="card_slots/player_card_slots" unique_id=1103949474 instance=ExtResource("3_n6eec")]
+position = Vector2(842, 521)
+
+[node name="card_slot4" parent="card_slots/player_card_slots" unique_id=499695201 instance=ExtResource("3_n6eec")]
+position = Vector2(842, 687)
+
+[node name="card_slot2" parent="card_slots/player_card_slots" unique_id=609102850 instance=ExtResource("3_n6eec")]
+position = Vector2(960, 521)
+
+[node name="card_slot5" parent="card_slots/player_card_slots" unique_id=1985769263 instance=ExtResource("3_n6eec")]
+position = Vector2(960, 687)
+
+[node name="card_slot3" parent="card_slots/player_card_slots" unique_id=1420259319 instance=ExtResource("3_n6eec")]
+position = Vector2(1078, 521)
+
+[node name="card_slot6" parent="card_slots/player_card_slots" unique_id=1228221826 instance=ExtResource("3_n6eec")]
+position = Vector2(1078, 687)
+
+[node name="opponent_card_slots" type="Node2D" parent="card_slots" unique_id=602771212]
+
+[node name="card_slot" parent="card_slots/opponent_card_slots" unique_id=1162615737 instance=ExtResource("3_n6eec")]
+position = Vector2(842, 323)
+
+[node name="card_slot2" parent="card_slots/opponent_card_slots" unique_id=757814932 instance=ExtResource("3_n6eec")]
+position = Vector2(960, 323)
+
+[node name="card_slot3" parent="card_slots/opponent_card_slots" unique_id=743508772 instance=ExtResource("3_n6eec")]
+position = Vector2(1078, 323)
+
+[node name="card_slot4" parent="card_slots/opponent_card_slots" unique_id=1878441388 instance=ExtResource("3_n6eec")]
+position = Vector2(842, 157)
+
+[node name="card_slot5" parent="card_slots/opponent_card_slots" unique_id=51399874 instance=ExtResource("3_n6eec")]
+position = Vector2(960, 157)
+
+[node name="card_slot6" parent="card_slots/opponent_card_slots" unique_id=1983802959 instance=ExtResource("3_n6eec")]
+position = Vector2(1078, 157)
 
 [node name="player_hand" type="Node2D" parent="." unique_id=714317063]
 script = ExtResource("3_af3ms")
 
-[node name="deck" type="Node2D" parent="." unique_id=534085731]
-position = Vector2(140, 900)
+[node name="opponent_hand" type="Node2D" parent="." unique_id=1489445421]
+position = Vector2(960, -55)
+script = ExtResource("3_af3ms")
+
+[node name="player_deck" type="Node2D" parent="." unique_id=534085731]
+position = Vector2(150, 940)
 script = ExtResource("4_u4kfk")
 
-[node name="Sprite2D" type="Sprite2D" parent="deck" unique_id=300713635]
+[node name="Sprite2D" type="Sprite2D" parent="player_deck" unique_id=300713635]
 z_index = -2
 position = Vector2(-0.5200076, 0.28000063)
-scale = Vector2(0.17, 0.17)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("5_usqul")
 
-[node name="Area2D" type="Area2D" parent="deck" unique_id=1089644070]
+[node name="Area2D" type="Area2D" parent="player_deck" unique_id=1089644070]
 position = Vector2(378, 133)
 collision_layer = 4
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="deck/Area2D" unique_id=1085380625]
-position = Vector2(-378, -133)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player_deck/Area2D" unique_id=1085380625]
+position = Vector2(-378.5, -133)
 shape = SubResource("RectangleShape2D_af3ms")
 
-[node name="card_counter" type="RichTextLabel" parent="deck" unique_id=507632523]
+[node name="card_counter" type="RichTextLabel" parent="player_deck" unique_id=507632523]
 modulate = Color(0.15859392, 0.5796945, 0.6924415, 1)
 z_index = -2
 offset_left = -7.0
@@ -63,5 +104,39 @@ offset_top = -15.0
 offset_right = 29.0
 offset_bottom = 16.0
 text = "0"
+metadata/_edit_use_anchors_ = true
+
+[node name="opponent_deck" type="Node2D" parent="." unique_id=1231777829]
+position = Vector2(150, 130)
+
+[node name="Sprite2D" type="Sprite2D" parent="opponent_deck" unique_id=851362237]
+z_index = -2
+position = Vector2(-0.5200076, 0.28000063)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("5_usqul")
+
+[node name="card_counter" type="RichTextLabel" parent="opponent_deck" unique_id=1044904700]
+modulate = Color(0.15859392, 0.5796945, 0.6924415, 1)
+z_index = -2
+offset_left = -7.0
+offset_top = -15.0
+offset_right = 29.0
+offset_bottom = 16.0
+text = "0"
+metadata/_edit_use_anchors_ = true
 
 [node name="input_manager" parent="." unique_id=1493644416 instance=ExtResource("6_usqul")]
+
+[node name="background_layer" type="CanvasLayer" parent="." unique_id=1556062951]
+layer = -2
+
+[node name="background" type="Sprite2D" parent="background_layer" unique_id=1934091391]
+texture = ExtResource("7_tl3jm")
+centered = false
+
+[node name="end_turn_button" type="Button" parent="." unique_id=590837415]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 520.0
+offset_right = 229.0
+offset_bottom = 620.0

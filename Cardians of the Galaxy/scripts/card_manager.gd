@@ -3,6 +3,8 @@ extends Node2D
 const COLLISION_MASK_CARD = 1
 const COLLISION_MASK_CARD_SLOT = 2
 const DEFAULT_CARD_DRAW_SPEED = 0.1
+const HAND_CARD_SCALE = Vector2(1, 1)
+const FIELD_CARD_SCALE = Vector2(0.63, 0.63)
 
 var card_being_dragged
 var screen_size
@@ -29,20 +31,24 @@ func start_drag(card):
 	card.scale = Vector2(1, 1)
 	
 func end_drag():
-	card_being_dragged.scale = Vector2(1.05, 1.02)
+	var card = card_being_dragged
 	var card_slot_found = raycast_check_for_card_slot()
-	
+
 	if card_slot_found and not card_slot_found.card_in_slot:
-		print("Card slot found")
-		#card dropped in empty card slot
-		player_hand_reference.remove_card_from_hand(card_being_dragged)
-		card_being_dragged.position = card_slot_found.position
-		card_being_dragged.get_node("card_area/card_collision_box").disabled = true
+		# card dropped in an empty slot
+		player_hand_reference.remove_card_from_hand(card)
 		card_slot_found.card_in_slot = true
+		card.get_node("card_area/card_collision_box").set_deferred("disabled", true)
+
+		var tween = create_tween().set_parallel(true)
+		tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tween.tween_property(card, "global_position", card_slot_found.global_position, 0.15)
+		tween.tween_property(card, "scale", FIELD_CARD_SCALE, 0.15)
 	else:
-		# put the dragging card back in the hand if not inserted into a slot
-		player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_DRAW_SPEED)
-		
+		# not over a slot: back to hand size, then back into the hand
+		card.scale = HAND_CARD_SCALE
+		player_hand_reference.add_card_to_hand(card)
+
 	card_being_dragged = null
 
 func raycast_check_for_card_slot():
@@ -99,7 +105,7 @@ func on_hovered_off_card(card):
 	
 func highlight_card(card, hovered):
 	if hovered:
-		card.scale = Vector2(1.08, 1.05)
+		card.scale = Vector2(1.1, 1.06)
 		card.z_index = 2 # render in a higher layer
 	else:
 		card.scale = Vector2(1, 1)

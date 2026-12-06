@@ -4,13 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://bp5bbgsq6n7di" path="res://assets/ui/card_slot.png" id="1_akvqn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oor8l"]
-size = Vector2(154, 230)
+size = Vector2(102, 150)
 
 [node name="card_slot" type="Node2D" unique_id=499695201]
 script = ExtResource("1_3pe8p")
 
 [node name="card_slot_view" type="Sprite2D" parent="." unique_id=1912485555]
-scale = Vector2(0.165, 0.165)
+scale = Vector2(0.095, 0.095)
 texture = ExtResource("1_akvqn")
 
 [node name="card_slot_area" type="Area2D" parent="." unique_id=832022828]

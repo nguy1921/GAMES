@@ -9,6 +9,7 @@ var hand_position: Vector2
 var character: Sprite2D
 var card_name: String = ""
 var name_label
+var description_label
 var cost_label
 var attack_label
 var health_label
@@ -22,6 +23,8 @@ func _ready() -> void:
 	attack_label = $card_text/attack
 	health_label = $card_text/health
 	character = $character
+	description_label = $card_text/description
+	
 	
 
 func setup(new_name: String) -> void:
@@ -31,6 +34,7 @@ func setup(new_name: String) -> void:
 	cost_label.text = str(data["cost"])
 	attack_label.text = str(data["attack"])
 	health_label.text = str(data["health"])
+	description_label.text = str(data["description"])
 
 	var path = "res://assets/characters/%s.png" % new_name
 	if ResourceLoader.exists(path):

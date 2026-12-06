@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lyutqwuo85wa"
-path="res://.godot/imported/Milano.png-013a93235aa95ff605326110c562d9ec.ctex"
+uid="uid://bj5ak3fcsia5b"
+path="res://.godot/imported/battle_field_design.png-a28f16be2b29e8ac965cbad9d3a11a20.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/Milano.png"
-dest_files=["res://.godot/imported/Milano.png-013a93235aa95ff605326110c562d9ec.ctex"]
+source_file="res://assets/ui/battle_field_design.png"
+dest_files=["res://.godot/imported/battle_field_design.png-a28f16be2b29e8ac965cbad9d3a11a20.ctex"]
 
 [params]
 

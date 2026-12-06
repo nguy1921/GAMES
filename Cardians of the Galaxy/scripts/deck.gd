@@ -3,7 +3,7 @@ extends Node2D
 const CARD_SCENE_PATH = "res://scenes/cards/card.tscn"
 const CARD_DRAW_SPEED = 0.7
 
-var player_deck = ["Milano", "Milano","Thanos", "Darth Vader"]
+var player_deck = ["The Milano", "The Milano","Thanos", "Darth Vader"]
 var card_database_reference
 
 # Called when the node enters the scene tree for the first time.
@@ -14,6 +14,7 @@ func _ready() -> void:
 
 
 func draw_card():
+	print("drawing from: ", name, " | cards left: ", player_deck.size())
 	if player_deck.is_empty():
 		return
 	var card_drawn_name = player_deck.pop_front()

@@ -1,7 +1,7 @@
 extends Node2D
 
 const CARD_WIDTH = 180 					# adjust this to change the gap cards for player hand
-const HAND_Y_POSITION = 900 			# adjust to change where the player hand sits vertically 
+const HAND_Y_POSITION = 955 			# adjust to change where the player hand sits vertically 
 const DEFAULT_CARD_DRAW_SPEED = 0.1		# speed of the dealing animation
 
 var player_hand = []
