@@ -13,6 +13,7 @@ var description_label
 var cost_label
 var attack_label
 var health_label
+var card_type
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -30,6 +31,7 @@ func _ready() -> void:
 func setup(new_name: String) -> void:
 	card_name = new_name
 	var data = CardDatabase.CARDS[new_name]
+	card_type = data["type"]
 	name_label.text = new_name
 	cost_label.text = str(data["cost"])
 	attack_label.text = str(data["attack"])
@@ -42,7 +44,6 @@ func setup(new_name: String) -> void:
 		character.texture = tex
 		var s = min(ART_SIZE.x / tex.get_width(), ART_SIZE.y / tex.get_height())
 		character.scale = Vector2(s, s)
-		$character.texture = load(path)
 
 func _on_area_2d_mouse_entered() -> void:
 	emit_signal("hovered", self)

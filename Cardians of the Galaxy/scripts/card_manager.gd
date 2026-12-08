@@ -34,8 +34,9 @@ func end_drag():
 	var card = card_being_dragged
 	var card_slot_found = raycast_check_for_card_slot()
 
-	if card_slot_found and not card_slot_found.card_in_slot:
-		# card dropped in an empty slot
+	if card_slot_found and not card_slot_found.card_in_slot \
+			and card_slot_found.slot_type == card.card_type:
+		# valid drop: right type, empty slot
 		player_hand_reference.remove_card_from_hand(card)
 		card_slot_found.card_in_slot = true
 		card.get_node("card_area/card_collision_box").set_deferred("disabled", true)
@@ -45,7 +46,8 @@ func end_drag():
 		tween.tween_property(card, "global_position", card_slot_found.global_position, 0.15)
 		tween.tween_property(card, "scale", FIELD_CARD_SCALE, 0.15)
 	else:
-		# not over a slot: back to hand size, then back into the hand
+		if card_slot_found and not card_slot_found.card_in_slot:
+			card_slot_found.flash_invalid()   # right place, wrong type
 		card.scale = HAND_CARD_SCALE
 		player_hand_reference.add_card_to_hand(card)
 

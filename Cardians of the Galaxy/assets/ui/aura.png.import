@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wifl1so8676d"
-path="res://.godot/imported/layout_reference.png-c85c0fd8538d216a09aa2629135f0f00.ctex"
+uid="uid://cx7cu3srxba5u"
+path="res://.godot/imported/aura.png-6e1bda93fd4169d75377ecd508d94f0c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/layout_reference.png"
-dest_files=["res://.godot/imported/layout_reference.png-c85c0fd8538d216a09aa2629135f0f00.ctex"]
+source_file="res://assets/ui/aura.png"
+dest_files=["res://.godot/imported/aura.png-6e1bda93fd4169d75377ecd508d94f0c.ctex"]
 
 [params]
 

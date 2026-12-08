@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://8cvpt7j471wo"]
 
 [ext_resource type="Script" uid="uid://0sueoiob584v" path="res://scripts/card_manager.gd" id="1_5o5oo"]
+[ext_resource type="Script" uid="uid://b08o6pj7s5iii" path="res://scenes/main_menu/player_card_slots.gd" id="2_d47bv"]
 [ext_resource type="Script" uid="uid://c5ytjyo4mvw4m" path="res://scripts/player_hand.gd" id="3_af3ms"]
+[ext_resource type="Script" uid="uid://wkj0wvol3gu2" path="res://scenes/main_menu/opponent_card_slots.gd" id="3_fupwy"]
 [ext_resource type="PackedScene" uid="uid://scw4by0qbi8" path="res://scenes/battle/card_slot.tscn" id="3_n6eec"]
+[ext_resource type="Texture2D" uid="uid://dtl7goi0i0ux4" path="res://assets/ui/slot_fighter.png" id="3_umpbu"]
+[ext_resource type="Texture2D" uid="uid://cb61fymqy2pco" path="res://assets/ui/slot_elite.png" id="4_b5u7c"]
 [ext_resource type="Script" uid="uid://svtjjrutke8m" path="res://scripts/deck.gd" id="4_u4kfk"]
+[ext_resource type="Texture2D" uid="uid://d37jsabxghcjk" path="res://assets/ui/slot_ship.png" id="5_fupwy"]
 [ext_resource type="Texture2D" uid="uid://dqajakuaif3om" path="res://assets/ui/deck_ornate.png" id="5_usqul"]
 [ext_resource type="PackedScene" uid="uid://cvkchrnix63fi" path="res://scenes/battle/input_manager.tscn" id="6_usqul"]
 [ext_resource type="Texture2D" uid="uid://b4nty1ij5hua4" path="res://assets/backgrounds/battle_background.png" id="7_tl3jm"]
@@ -31,44 +36,119 @@ script = ExtResource("1_5o5oo")
 [node name="card_slots" type="Node2D" parent="." unique_id=1018629844]
 
 [node name="player_card_slots" type="Node2D" parent="card_slots" unique_id=151397248]
+script = ExtResource("2_d47bv")
+is_player_field = true
 
 [node name="card_slot" parent="card_slots/player_card_slots" unique_id=1103949474 instance=ExtResource("3_n6eec")]
 position = Vector2(842, 521)
 
-[node name="card_slot4" parent="card_slots/player_card_slots" unique_id=499695201 instance=ExtResource("3_n6eec")]
-position = Vector2(842, 687)
-
 [node name="card_slot2" parent="card_slots/player_card_slots" unique_id=609102850 instance=ExtResource("3_n6eec")]
 position = Vector2(960, 521)
-
-[node name="card_slot5" parent="card_slots/player_card_slots" unique_id=1985769263 instance=ExtResource("3_n6eec")]
-position = Vector2(960, 687)
+slot_type = "elite"
 
 [node name="card_slot3" parent="card_slots/player_card_slots" unique_id=1420259319 instance=ExtResource("3_n6eec")]
 position = Vector2(1078, 521)
 
+[node name="card_slot4" parent="card_slots/player_card_slots" unique_id=499695201 instance=ExtResource("3_n6eec")]
+position = Vector2(842, 687)
+slot_type = "ship"
+
+[node name="card_slot5" parent="card_slots/player_card_slots" unique_id=1985769263 instance=ExtResource("3_n6eec")]
+position = Vector2(960, 687)
+slot_type = "ship"
+
 [node name="card_slot6" parent="card_slots/player_card_slots" unique_id=1228221826 instance=ExtResource("3_n6eec")]
 position = Vector2(1078, 687)
+slot_type = "ship"
 
 [node name="opponent_card_slots" type="Node2D" parent="card_slots" unique_id=602771212]
+script = ExtResource("3_fupwy")
+is_player_field = false
 
 [node name="card_slot" parent="card_slots/opponent_card_slots" unique_id=1162615737 instance=ExtResource("3_n6eec")]
 position = Vector2(842, 323)
+is_player_slot = false
+
+[node name="card_slot_view" parent="card_slots/opponent_card_slots/card_slot" index="1" unique_id=1912485555]
+texture = ExtResource("3_umpbu")
+
+[node name="highlight" parent="card_slots/opponent_card_slots/card_slot" index="2" unique_id=1305475181]
+visible = false
+
+[node name="card_slot_area" parent="card_slots/opponent_card_slots/card_slot" index="3" unique_id=832022828]
+collision_layer = 8
 
 [node name="card_slot2" parent="card_slots/opponent_card_slots" unique_id=757814932 instance=ExtResource("3_n6eec")]
 position = Vector2(960, 323)
+slot_type = "elite"
+is_player_slot = false
+
+[node name="aura" parent="card_slots/opponent_card_slots/card_slot2" index="0" unique_id=1760972449]
+visible = true
+
+[node name="card_slot_view" parent="card_slots/opponent_card_slots/card_slot2" index="1" unique_id=1912485555]
+texture = ExtResource("4_b5u7c")
+
+[node name="highlight" parent="card_slots/opponent_card_slots/card_slot2" index="2" unique_id=1305475181]
+visible = false
+
+[node name="card_slot_area" parent="card_slots/opponent_card_slots/card_slot2" index="3" unique_id=832022828]
+collision_layer = 8
 
 [node name="card_slot3" parent="card_slots/opponent_card_slots" unique_id=743508772 instance=ExtResource("3_n6eec")]
 position = Vector2(1078, 323)
+is_player_slot = false
+
+[node name="card_slot_view" parent="card_slots/opponent_card_slots/card_slot3" index="1" unique_id=1912485555]
+texture = ExtResource("3_umpbu")
+
+[node name="highlight" parent="card_slots/opponent_card_slots/card_slot3" index="2" unique_id=1305475181]
+visible = false
+
+[node name="card_slot_area" parent="card_slots/opponent_card_slots/card_slot3" index="3" unique_id=832022828]
+collision_layer = 8
 
 [node name="card_slot4" parent="card_slots/opponent_card_slots" unique_id=1878441388 instance=ExtResource("3_n6eec")]
 position = Vector2(842, 157)
+slot_type = "ship"
+is_player_slot = false
+
+[node name="card_slot_view" parent="card_slots/opponent_card_slots/card_slot4" index="1" unique_id=1912485555]
+texture = ExtResource("5_fupwy")
+
+[node name="highlight" parent="card_slots/opponent_card_slots/card_slot4" index="2" unique_id=1305475181]
+visible = false
+
+[node name="card_slot_area" parent="card_slots/opponent_card_slots/card_slot4" index="3" unique_id=832022828]
+collision_layer = 8
 
 [node name="card_slot5" parent="card_slots/opponent_card_slots" unique_id=51399874 instance=ExtResource("3_n6eec")]
 position = Vector2(960, 157)
+slot_type = "ship"
+is_player_slot = false
+
+[node name="card_slot_view" parent="card_slots/opponent_card_slots/card_slot5" index="1" unique_id=1912485555]
+texture = ExtResource("5_fupwy")
+
+[node name="highlight" parent="card_slots/opponent_card_slots/card_slot5" index="2" unique_id=1305475181]
+visible = false
+
+[node name="card_slot_area" parent="card_slots/opponent_card_slots/card_slot5" index="3" unique_id=832022828]
+collision_layer = 8
 
 [node name="card_slot6" parent="card_slots/opponent_card_slots" unique_id=1983802959 instance=ExtResource("3_n6eec")]
 position = Vector2(1078, 157)
+slot_type = "ship"
+is_player_slot = false
+
+[node name="card_slot_view" parent="card_slots/opponent_card_slots/card_slot6" index="1" unique_id=1912485555]
+texture = ExtResource("5_fupwy")
+
+[node name="highlight" parent="card_slots/opponent_card_slots/card_slot6" index="2" unique_id=1305475181]
+visible = false
+
+[node name="card_slot_area" parent="card_slots/opponent_card_slots/card_slot6" index="3" unique_id=832022828]
+collision_layer = 8
 
 [node name="player_hand" type="Node2D" parent="." unique_id=714317063]
 script = ExtResource("3_af3ms")
@@ -140,3 +220,10 @@ offset_left = 79.0
 offset_top = 520.0
 offset_right = 229.0
 offset_bottom = 620.0
+
+[editable path="card_slots/opponent_card_slots/card_slot"]
+[editable path="card_slots/opponent_card_slots/card_slot2"]
+[editable path="card_slots/opponent_card_slots/card_slot3"]
+[editable path="card_slots/opponent_card_slots/card_slot4"]
+[editable path="card_slots/opponent_card_slots/card_slot5"]
+[editable path="card_slots/opponent_card_slots/card_slot6"]

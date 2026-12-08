@@ -2,6 +2,15 @@
 
 [ext_resource type="Script" uid="uid://c4fl6njdhhht7" path="res://scripts/card_slot.gd" id="1_3pe8p"]
 [ext_resource type="Texture2D" uid="uid://bp5bbgsq6n7di" path="res://assets/ui/card_slot.png" id="1_akvqn"]
+[ext_resource type="Texture2D" uid="uid://cx7cu3srxba5u" path="res://assets/ui/aura.png" id="2_0atxo"]
+[ext_resource type="Shader" uid="uid://g66ycwu0hy66" path="res://assets/shaders/aura.gdshader" id="2_uup7w"]
+[ext_resource type="Texture2D" uid="uid://d1ffvoiy0qp23" path="res://assets/ui/slot_highlight.png" id="5_2jyi3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2jyi3"]
+shader = ExtResource("2_uup7w")
+shader_parameter/hue_speed = 0.15
+shader_parameter/pulse_speed = 2.4
+shader_parameter/intensity = 1.2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oor8l"]
 size = Vector2(102, 150)
@@ -9,9 +18,21 @@ size = Vector2(102, 150)
 [node name="card_slot" type="Node2D" unique_id=499695201]
 script = ExtResource("1_3pe8p")
 
+[node name="aura" type="Sprite2D" parent="." unique_id=1760972449]
+visible = false
+material = SubResource("ShaderMaterial_2jyi3")
+position = Vector2(1.6093254e-06, -2.7418137e-06)
+scale = Vector2(0.101, 0.1)
+texture = ExtResource("2_0atxo")
+
 [node name="card_slot_view" type="Sprite2D" parent="." unique_id=1912485555]
-scale = Vector2(0.095, 0.095)
+scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_akvqn")
+
+[node name="highlight" type="Sprite2D" parent="." unique_id=1305475181]
+position = Vector2(-0.50000477, -3.3974648e-06)
+scale = Vector2(0.10753677, 0.102499984)
+texture = ExtResource("5_2jyi3")
 
 [node name="card_slot_area" type="Area2D" parent="." unique_id=832022828]
 collision_layer = 2
